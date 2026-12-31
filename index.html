@@ -3,6 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<script>
+/* =====================================================
+   ✏️  EDIT YOUR TEXT HERE
+   Keep the "quotes" and the commas at the end of lines.
+   ===================================================== */
+const HER_NAME = "Yalini";                   // CHANGE HER NAME HERE
+const ENVELOPE_TEXT = "For Yalini";         // CHANGE YOUR ENVELOPE TEXT HERE
+const ENVELOPE_HINT = "Tap the envelope";   // CHANGE THE HINT UNDER THE ENVELOPE HERE
+const LETTER_GREETING = "Oii yalini ma";   // CHANGE THE LETTER GREETING HERE
+
+// CHANGE YOUR LETTER MESSAGE HERE (type between the two ` marks)
+const LETTER = `2026 thaan en life laye best year yena unna intha year la thaan paathan 😁
+
+Neraya neram unna kasta paduthirukan ana ellam neramum en kooda irunthathuku enna nalla pathukitathu romba thanks chellam
+
+Normal day kooda enaku special aa theriyum un kooda iruntha.ne siricha pothum orey jolly aagidum enaku
+
+Na unna 2027 layum itha vida athigama sirika vaipanau nenaikan
+
+Next year layum sirichikitu loosu amthiri yethavathu panitu irukalaam
+
+Thanks for being with me
+
+konjam cringe aa thaan irukum 😭
+
+un new year aa santhosathothada kondu poranu nenaikan
+
+thanks for being with and thanks for being you YALINI
+
+and intha varsham na panna ella thapukum sorry dii patuu kunjii`;
+
+const YOUR_NAME = "by your annoying person 😁";  // CHANGE YOUR SIGN-OFF / NAME HERE
+const PHOTOS = [];                          // example: ["photo1.jpg", "photo2.jpg"]
+
+// CHANGE YOUR 10 REASONS HERE
+const REASONS = [
+  "Your smile can fix my worst day.",
+  "You listen, even when I ramble.",
+  "You care about people so deeply.",
+  "You make me want to be better.",
+  "Your laugh is my favourite sound.",
+  "With you, anywhere feels like home.",
+  "You believe in me, even when I don't.",
+  "Your kindness shows in the little things.",
+  "You turn ordinary days into memories.",
+  "You are simply, wonderfully you."
+];
+
+// CHANGE YOUR FINAL MESSAGE HERE
+const FINAL = "Whatever this year brings, I want to face it holding your hand. Here's to us. ❤️";
+/* ============  END OF EDITABLE SECTION  ============ */
+</script>
+
 <title>A New Year surprise for you</title>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -22,10 +76,23 @@ section{position:relative;z-index:1;max-width:900px;margin:auto;padding:70px 20p
 button,.btn{font:600 1rem Quicksand,sans-serif;color:#fff;background:linear-gradient(90deg,#d92c83,#8a3ad6);border:0;border-radius:50px;padding:14px 30px;cursor:pointer;box-shadow:0 0 22px #ff4fa877;transition:transform .2s}
 button:hover,.btn:hover{transform:scale(1.06)}
 button:focus-visible,.btn:focus-within{outline:3px solid #fff}
+[hidden]{display:none!important}
 #main{display:none;animation:in 1s}
 @keyframes in{from{opacity:0;transform:translateY(20px)}}
-#envelope{font-size:6rem;background:none;box-shadow:none;padding:0}
-#letter{display:none;font-family:Georgia,serif;background:linear-gradient(#fff7fb,#ffe3f1);border:6px double #d92c83;color:#3b1040;border-radius:8px;padding:30px;margin:20px auto;max-width:600px;text-align:left;white-space:pre-wrap;box-shadow:0 0 40px #ff4fa866}
+
+/* Envelope */
+#envelope{display:block;position:relative;width:min(100%,420px);aspect-ratio:3/2;margin:80px auto 20px;padding:0;background:#5b1a6e;border-radius:10px;perspective:1000px;box-shadow:0 0 40px #ff4fa877}
+#envelope span{position:absolute;display:block}
+.paper{left:6%;right:6%;top:8%;bottom:8%;z-index:2;background:#fff7fb;border-radius:4px;transition:transform .7s ease .6s}
+.pocket{inset:0;z-index:3;border-radius:10px;background:linear-gradient(#d92c83,#8a2a9e);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.flap{top:0;left:0;width:100%;height:62%;z-index:4;background:linear-gradient(#f0509f,#b3278a);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease,z-index 0s .35s}
+.label{left:8px;right:8px;bottom:8%;z-index:5;font:400 clamp(1.4rem,6vw,2rem) 'Great Vibes',cursive;color:#fff}
+.seal{left:50%;top:60%;z-index:6;transform:translate(-50%,-50%);font-size:clamp(3rem,14vw,4.2rem);line-height:1;color:#c4123f;text-shadow:0 0 2px #ffd98a,0 3px 8px #0009;transition:opacity .3s}
+#envelope.open .seal{opacity:0}
+#envelope.open .flap{transform:rotateX(180deg);z-index:1}
+#envelope.open .paper{transform:translateY(-55%)}
+
+#letter{display:none;font-family:Georgia,serif;background:linear-gradient(#fff7fb,#ffe3f1);border:6px double #d92c83;color:#3b1040;border-radius:8px;padding:30px;margin:20px auto;max-width:600px;text-align:left;white-space:pre-wrap;overflow-wrap:break-word;box-shadow:0 0 40px #ff4fa866;animation:in .8s}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:22px;margin-bottom:24px}
 .gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#fff;border-radius:4px;padding:10px 10px 36px;cursor:pointer;box-shadow:0 8px 24px #ff4fa855;transform:rotate(-2deg);transition:transform .3s}
 .gallery img:nth-child(even){transform:rotate(2deg)}
@@ -41,7 +108,7 @@ button:focus-visible,.btn:focus-within{outline:3px solid #fff}
 #box img{max-width:100%;max-height:75vh;border-radius:12px}
 #final{position:fixed;inset:0;z-index:25;background:#0b0214f2;display:none;flex-direction:column;justify-content:center;align-items:center;gap:20px;padding:20px;overflow:auto}
 #final p{max-width:520px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -57,8 +124,11 @@ button:focus-visible,.btn:focus-within{outline:3px solid #fff}
 <main id="main">
   <section>
     <h2>A letter for you</h2>
-    <button id="envelope" aria-label="Open the love letter">💌</button>
-    <p id="hint">Tap the envelope</p>
+    <button id="envelope" type="button" aria-label="Open the love letter">
+      <span class="paper"></span><span class="pocket"></span><span class="flap"></span>
+      <span class="label" id="envtext"></span><span class="seal">♥</span>
+    </button>
+    <p id="hint"></p>
     <div id="letter"></div>
     <button id="close" hidden>Close letter</button>
   </section>
@@ -99,36 +169,12 @@ button:focus-visible,.btn:focus-within{outline:3px solid #fff}
 <canvas id="fx"></canvas>
 
 <script>
-/* ========= EDIT THIS PART ========= */
-const HER_NAME = "My Love";   // <-- TYPE HER NAME HERE
-const YOUR_NAME = "Yours, always";
-const LETTER = `Another year is ending, and the best part of it was you.
-
-Thank you for your patience, your laugh, and the way you make ordinary days feel special.
-
-In the new year I want more small moments with you: long talks, silly jokes and plenty of photos.
-
-I love you.`;
-const PHOTOS = [];   // example: ["photo1.jpg", "photo2.jpg"]
-const REASONS = [
-  "Your smile can fix my worst day.",
-  "You listen, even when I ramble.",
-  "You care about people so deeply.",
-  "You make me want to be better.",
-  "Your laugh is my favourite sound.",
-  "With you, anywhere feels like home.",
-  "You believe in me, even when I don't.",
-  "Your kindness shows in the little things.",
-  "You turn ordinary days into memories.",
-  "You are simply, wonderfully you."
-];
-const FINAL = "Whatever this year brings, I want to face it holding your hand. Here's to us. ❤️";
-/* ================================== */
-
 const $ = id => document.getElementById(id);
 $('hello').textContent = "Hey, " + HER_NAME;
-const FULL_LETTER = "Dear " + HER_NAME + ",\n\n" + LETTER + "\n\n" + YOUR_NAME;
-let typing;
+$('envtext').textContent = ENVELOPE_TEXT;
+$('hint').textContent = ENVELOPE_HINT;
+const FULL_LETTER = LETTER_GREETING + "\n\n" + LETTER + "\n\n" + YOUR_NAME;
+let typing, opening;
 $('msg').textContent = FINAL;
 
 $('open').onclick = () => {
@@ -142,7 +188,7 @@ function showLetter(on) {
   $('close').hidden = !on;
   $('envelope').hidden = $('hint').hidden = on;
   clearInterval(typing);
-  if (!on) return;
+  if (!on) { $('envelope').classList.remove('open'); return; }
   const chars = [...FULL_LETTER];
   let i = 0;
   $('letter').textContent = '';
@@ -151,7 +197,12 @@ function showLetter(on) {
     if (i >= chars.length) clearInterval(typing);
   }, 45);
 }
-$('envelope').onclick = () => showLetter(true);
+$('envelope').onclick = () => {
+  if ($('envelope').classList.contains('open')) return;
+  $('envelope').classList.add('open');
+  clearTimeout(opening);
+  opening = setTimeout(() => showLetter(true), 1500);
+};
 $('close').onclick = () => showLetter(false);
 
 function addPhoto(src) {
