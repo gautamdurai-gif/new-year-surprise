@@ -2,63 +2,230 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Surprise For You ❤️</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A New Year surprise for you</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: linear-gradient(135deg, #180c25, #542044, #a34b72);
-  color: white;
-  font-family: Georgia, serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 20px;
-}
-
-.card {
-  max-width: 600px;
-  padding: 35px;
-  background: rgba(255,255,255,0.12);
-  border-radius: 25px;
-}
-
-h1 {
-  color: #ffd5e6;
-  font-size: 40px;
-}
-
-p {
-  font-size: 19px;
-  line-height: 1.8;
-}
-
-button {
-  padding: 15px 30px;
-  background: #ffb6d0;
-  color: #42142c;
-  border: none;
-  border-radius: 30px;
-  font-size: 17px;
-  cursor: pointer;
-}
-
-#message {
-  display: none;
-  color: #ffd5e6;
-  margin-top: 25px;
-}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(circle at 50% 0,#4a1765,#1a0728 45%,#000) fixed;color:#ffeaf5;font:17px/1.7 Quicksand,system-ui,sans-serif;text-align:center;min-height:100vh;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{z-index:0}#fx{z-index:30}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;color:#ff8cc8;text-shadow:0 0 18px #ff4fa8aa;line-height:1.25}
+h1{font-size:clamp(3rem,11vw,6rem)}h2{font-size:clamp(2.4rem,8vw,3.6rem);margin-bottom:20px}
+section{position:relative;z-index:1;max-width:900px;margin:auto;padding:70px 20px}
+#welcome{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px}
+button,.btn{font:600 1rem Quicksand,sans-serif;color:#fff;background:linear-gradient(90deg,#d92c83,#8a3ad6);border:0;border-radius:50px;padding:14px 30px;cursor:pointer;box-shadow:0 0 22px #ff4fa877;transition:transform .2s}
+button:hover,.btn:hover{transform:scale(1.06)}
+button:focus-visible,.btn:focus-within{outline:3px solid #fff}
+#main{display:none;animation:in 1s}
+@keyframes in{from{opacity:0;transform:translateY(20px)}}
+#envelope{font-size:6rem;background:none;box-shadow:none;padding:0}
+#letter{display:none;background:#fff0f7;color:#3b1040;border-radius:8px;padding:30px;margin:20px auto;max-width:600px;text-align:left;white-space:pre-wrap;box-shadow:0 0 40px #ff4fa866}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:24px}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;cursor:pointer;border:2px solid #ff8cc8}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{min-height:130px;border-radius:20px;background:#3a1250cc;box-shadow:none;border:1px solid #c77dff;font-size:1.05rem}
+.card.on{background:linear-gradient(135deg,#d92c83,#6d28a8)}
+.count{display:flex;justify-content:center;gap:10px}
+.count div{flex:1;max-width:130px;background:#ffffff12;border-radius:16px;padding:14px 0}
+.count b{display:block;font-size:clamp(1.8rem,7vw,3rem);color:#ff8cc8}
+#box{position:fixed;inset:0;z-index:20;background:#000e;display:none;align-items:center;justify-content:center;flex-direction:column;gap:20px;padding:20px}
+#box img{max-width:100%;max-height:75vh;border-radius:12px}
+#final{position:fixed;inset:0;z-index:25;background:#0b0214f2;display:none;flex-direction:column;justify-content:center;align-items:center;gap:20px;padding:20px;overflow:auto}
+#final p{max-width:520px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-
 <body>
-<div class="card">
-  <h1>Happy New Year! ❤️</h1>
-  <p>A little surprise
+<canvas id="sky"></canvas>
+
+<section id="welcome">
+  <h1 id="hello"></h1>
+  <p>I made a little something for you, to end this year and start the next one together.</p>
+  <button id="open">Open Your Surprise 💝</button>
+</section>
+
+<main id="main">
+  <section>
+    <h2>A letter for you</h2>
+    <button id="envelope" aria-label="Open the love letter">💌</button>
+    <p id="hint">Tap the envelope</p>
+    <div id="letter"></div>
+    <button id="close" hidden>Close letter</button>
+  </section>
+
+  <section>
+    <h2>Our memories</h2>
+    <div class="gallery" id="gallery"></div>
+    <label class="btn">Add photos 📷<input id="files" type="file" accept="image/*" multiple style="position:absolute;opacity:0;width:1px"></label>
+  </section>
+
+  <section>
+    <h2>Reasons Why You're Special</h2>
+    <p style="margin-bottom:16px">Tap each heart to see why.</p>
+    <div class="cards" id="reasons"></div>
+  </section>
+
+  <section>
+    <h2 id="ctitle">Counting down to 2027</h2>
+    <div class="count">
+      <div><b id="d">0</b>days</div><div><b id="h">0</b>hours</div><div><b id="m">0</b>mins</div><div><b id="s">0</b>secs</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>One last thing</h2>
+    <button id="last">Show the final surprise 🎆</button>
+  </section>
+</main>
+
+<div id="box"><img id="big" alt="Our photo"><button id="shut">Close photo</button></div>
+
+<div id="final">
+  <h1>Happy New Year, my love</h1>
+  <p id="msg"></p>
+  <button id="again">More fireworks 🎇</button>
+  <button id="back">Go back</button>
+</div>
+<canvas id="fx"></canvas>
+
+<script>
+/* ========= EDIT THIS PART ========= */
+const HER_NAME = "My Love";
+const YOUR_NAME = "Yours, always";
+const LETTER = `Another year is ending, and the best part of it was you.
+
+Thank you for your patience, your laugh, and the way you make ordinary days feel special.
+
+In the new year I want more small moments with you: long talks, silly jokes and plenty of photos.
+
+I love you.`;
+const PHOTOS = [ /* e.g. "photo1.jpg", "photo2.jpg" (same folder as this file) */ ];
+const REASONS = [
+  "Your smile can fix my worst day.",
+  "You listen, even when I ramble.",
+  "You care about people so deeply.",
+  "You make me want to be better.",
+  "Your laugh is my favourite sound.",
+  "With you, anywhere feels like home."
+];
+const FINAL = "Whatever this year brings, I want to face it holding your hand. Here's to us. ❤️";
+/* ================================== */
+
+const $ = id => document.getElementById(id);
+$('hello').textContent = "Hey, " + HER_NAME;
+$('letter').textContent = "Dear " + HER_NAME + ",\n\n" + LETTER + "\n\n" + YOUR_NAME;
+$('msg').textContent = FINAL;
+
+$('open').onclick = () => {
+  $('main').style.display = 'block';
+  $('main').scrollIntoView();
+  burst(innerWidth / 2, innerHeight / 2);
+};
+
+function showLetter(on) {
+  $('letter').style.display = on ? 'block' : 'none';
+  $('close').hidden = !on;
+  $('envelope').hidden = $('hint').hidden = on;
+}
+$('envelope').onclick = () => showLetter(true);
+$('close').onclick = () => showLetter(false);
+
+function addPhoto(src) {
+  const img = new Image();
+  img.src = src;
+  img.alt = "Our photo";
+  img.tabIndex = 0;
+  img.onclick = () => { $('big').src = src; $('box').style.display = 'flex'; };
+  img.onkeydown = e => { if (e.key === 'Enter') img.onclick(); };
+  $('gallery').appendChild(img);
+}
+PHOTOS.forEach(addPhoto);
+$('files').onchange = e => {
+  [...e.target.files].forEach(f => addPhoto(URL.createObjectURL(f)));
+  e.target.value = '';
+};
+$('shut').onclick = () => $('box').style.display = 'none';
+
+REASONS.forEach(text => {
+  const b = document.createElement('button');
+  b.className = 'card';
+  b.textContent = '💗';
+  b.onclick = () => b.textContent = b.classList.toggle('on') ? text : '💗';
+  $('reasons').appendChild(b);
+});
+
+const target = new Date(2027, 0, 1);
+function tick() {
+  let t = Math.max(0, target - new Date()) / 1000;
+  $('d').textContent = Math.floor(t / 86400);
+  $('h').textContent = Math.floor(t / 3600 % 24);
+  $('m').textContent = Math.floor(t / 60 % 60);
+  $('s').textContent = Math.floor(t % 60);
+  if (!t) $('ctitle').textContent = "Happy New Year 2027! 🎉";
+}
+tick();
+setInterval(tick, 1000);
+
+/* Stars, hearts and fireworks */
+const sky = $('sky'), fx = $('fx'), a = sky.getContext('2d'), c = fx.getContext('2d');
+let W, H, sparks = [], show;
+function size() { W = sky.width = fx.width = innerWidth; H = sky.height = fx.height = innerHeight; }
+onresize = size;
+size();
+const rnd = n => Math.random() * n;
+const stars = Array.from({length: 90}, () => ({x: rnd(1), y: rnd(1), p: rnd(7)}));
+const hearts = Array.from({length: 22}, () => ({x: rnd(1), y: rnd(1), s: 10 + rnd(18), v: .0005 + rnd(.001)}));
+
+function burst(x, y) {
+  const hue = [330, 280, 300, 45][Math.floor(rnd(4))];
+  for (let i = 0; i < 70; i++) {
+    const ang = rnd(6.28), sp = 1 + rnd(5);
+    sparks.push({x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, life: 1, hue});
+  }
+}
+const launch = () => burst(W * (.15 + rnd(.7)), H * (.1 + rnd(.45)));
+
+$('last').onclick = () => {
+  $('final').style.display = 'flex';
+  launch();
+  clearInterval(show);
+  show = setInterval(launch, 700);
+};
+$('again').onclick = () => { launch(); launch(); launch(); };
+$('back').onclick = () => {
+  $('final').style.display = 'none';
+  clearInterval(show);
+  sparks = [];
+};
+
+function draw(now) {
+  a.clearRect(0, 0, W, H);
+  c.clearRect(0, 0, W, H);
+  a.fillStyle = '#fff';
+  stars.forEach(s => {
+    a.globalAlpha = .35 + .35 * Math.sin(now / 600 + s.p);
+    a.fillRect(s.x * W, s.y * H, 2, 2);
+  });
+  a.globalAlpha = .45;
+  a.fillStyle = '#ff6db6';
+  hearts.forEach(h => {
+    h.y -= h.v;
+    if (h.y < -.05) h.y = 1.05;
+    a.font = h.s + 'px serif';
+    a.fillText('♥', h.x * W, h.y * H);
+  });
+  sparks = sparks.filter(p => p.life > 0);
+  sparks.forEach(p => {
+    p.x += p.vx; p.y += p.vy; p.vy += .05; p.life -= .014;
+    c.globalAlpha = Math.max(0, p.life);
+    c.fillStyle = `hsl(${p.hue},100%,70%)`;
+    c.beginPath(); c.arc(p.x, p.y, 2.5, 0, 6.28); c.fill();
+  });
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
