@@ -11,19 +11,26 @@ html{scroll-behavior:smooth}
 body{background:radial-gradient(circle at 50% 0,#4a1765,#1a0728 45%,#000) fixed;color:#ffeaf5;font:17px/1.7 Quicksand,system-ui,sans-serif;text-align:center;min-height:100vh;overflow-x:hidden}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #sky{z-index:0}#fx{z-index:30}
-h1,h2{font-family:'Great Vibes',cursive;font-weight:400;color:#ff8cc8;text-shadow:0 0 18px #ff4fa8aa;line-height:1.25}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;line-height:1.25}
 h1{font-size:clamp(3rem,11vw,6rem)}h2{font-size:clamp(2.4rem,8vw,3.6rem);margin-bottom:20px}
+h1,h2{background:linear-gradient(90deg,#ff8cc8,#ffd6ec,#c77dff,#ff8cc8);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px #ff4fa8aa);animation:shine 6s linear infinite;padding:0 8px}
+@keyframes shine{to{background-position:300%}}
 section{position:relative;z-index:1;max-width:900px;margin:auto;padding:70px 20px}
 #welcome{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px}
+.heart{font-size:4.5rem;animation:beat 1.4s infinite}
+@keyframes beat{15%,45%{transform:scale(1.18)}30%{transform:scale(1)}}
 button,.btn{font:600 1rem Quicksand,sans-serif;color:#fff;background:linear-gradient(90deg,#d92c83,#8a3ad6);border:0;border-radius:50px;padding:14px 30px;cursor:pointer;box-shadow:0 0 22px #ff4fa877;transition:transform .2s}
 button:hover,.btn:hover{transform:scale(1.06)}
 button:focus-visible,.btn:focus-within{outline:3px solid #fff}
 #main{display:none;animation:in 1s}
 @keyframes in{from{opacity:0;transform:translateY(20px)}}
 #envelope{font-size:6rem;background:none;box-shadow:none;padding:0}
-#letter{display:none;background:#fff0f7;color:#3b1040;border-radius:8px;padding:30px;margin:20px auto;max-width:600px;text-align:left;white-space:pre-wrap;box-shadow:0 0 40px #ff4fa866}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:24px}
-.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;cursor:pointer;border:2px solid #ff8cc8}
+#letter{display:none;font-family:Georgia,serif;background:linear-gradient(#fff7fb,#ffe3f1);border:6px double #d92c83;color:#3b1040;border-radius:8px;padding:30px;margin:20px auto;max-width:600px;text-align:left;white-space:pre-wrap;box-shadow:0 0 40px #ff4fa866}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:22px;margin-bottom:24px}
+.gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#fff;border-radius:4px;padding:10px 10px 36px;cursor:pointer;box-shadow:0 8px 24px #ff4fa855;transform:rotate(-2deg);transition:transform .3s}
+.gallery img:nth-child(even){transform:rotate(2deg)}
+.gallery img:hover{transform:rotate(0) scale(1.05)}
+.gallery:empty::after{content:"Your photos will appear here 💕";grid-column:1/-1;border:2px dashed #c77dff;border-radius:16px;padding:40px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .card{min-height:130px;border-radius:20px;background:#3a1250cc;box-shadow:none;border:1px solid #c77dff;font-size:1.05rem}
 .card.on{background:linear-gradient(135deg,#d92c83,#6d28a8)}
@@ -41,6 +48,7 @@ button:focus-visible,.btn:focus-within{outline:3px solid #fff}
 <canvas id="sky"></canvas>
 
 <section id="welcome">
+  <div class="heart">💖</div>
   <h1 id="hello"></h1>
   <p>I made a little something for you, to end this year and start the next one together.</p>
   <button id="open">Open Your Surprise 💝</button>
@@ -62,7 +70,7 @@ button:focus-visible,.btn:focus-within{outline:3px solid #fff}
   </section>
 
   <section>
-    <h2>Reasons Why You're Special</h2>
+    <h2>10 Reasons Why You're Special</h2>
     <p style="margin-bottom:16px">Tap each heart to see why.</p>
     <div class="cards" id="reasons"></div>
   </section>
@@ -92,7 +100,7 @@ button:focus-visible,.btn:focus-within{outline:3px solid #fff}
 
 <script>
 /* ========= EDIT THIS PART ========= */
-const HER_NAME = "My Love";
+const HER_NAME = "My Love";   // <-- TYPE HER NAME HERE
 const YOUR_NAME = "Yours, always";
 const LETTER = `Another year is ending, and the best part of it was you.
 
@@ -101,21 +109,26 @@ Thank you for your patience, your laugh, and the way you make ordinary days feel
 In the new year I want more small moments with you: long talks, silly jokes and plenty of photos.
 
 I love you.`;
-const PHOTOS = [ /* e.g. "photo1.jpg", "photo2.jpg" (same folder as this file) */ ];
+const PHOTOS = [];   // example: ["photo1.jpg", "photo2.jpg"]
 const REASONS = [
   "Your smile can fix my worst day.",
   "You listen, even when I ramble.",
   "You care about people so deeply.",
   "You make me want to be better.",
   "Your laugh is my favourite sound.",
-  "With you, anywhere feels like home."
+  "With you, anywhere feels like home.",
+  "You believe in me, even when I don't.",
+  "Your kindness shows in the little things.",
+  "You turn ordinary days into memories.",
+  "You are simply, wonderfully you."
 ];
 const FINAL = "Whatever this year brings, I want to face it holding your hand. Here's to us. ❤️";
 /* ================================== */
 
 const $ = id => document.getElementById(id);
 $('hello').textContent = "Hey, " + HER_NAME;
-$('letter').textContent = "Dear " + HER_NAME + ",\n\n" + LETTER + "\n\n" + YOUR_NAME;
+const FULL_LETTER = "Dear " + HER_NAME + ",\n\n" + LETTER + "\n\n" + YOUR_NAME;
+let typing;
 $('msg').textContent = FINAL;
 
 $('open').onclick = () => {
@@ -128,6 +141,15 @@ function showLetter(on) {
   $('letter').style.display = on ? 'block' : 'none';
   $('close').hidden = !on;
   $('envelope').hidden = $('hint').hidden = on;
+  clearInterval(typing);
+  if (!on) return;
+  const chars = [...FULL_LETTER];
+  let i = 0;
+  $('letter').textContent = '';
+  typing = setInterval(() => {
+    $('letter').textContent += chars[i++];
+    if (i >= chars.length) clearInterval(typing);
+  }, 45);
 }
 $('envelope').onclick = () => showLetter(true);
 $('close').onclick = () => showLetter(false);
@@ -137,6 +159,7 @@ function addPhoto(src) {
   img.src = src;
   img.alt = "Our photo";
   img.tabIndex = 0;
+  img.onerror = () => img.alt = "Photo not found: " + src;
   img.onclick = () => { $('big').src = src; $('box').style.display = 'flex'; };
   img.onkeydown = e => { if (e.key === 'Enter') img.onclick(); };
   $('gallery').appendChild(img);
