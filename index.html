@@ -12,36 +12,32 @@
 
 body {
   margin: 0;
-  font-family: Georgia, serif;
+  min-height: 100vh;
   background: linear-gradient(135deg, #180c25, #542044, #a34b72);
   color: white;
-  text-align: center;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-section {
-  min-height: 100vh;
-  padding: 80px 20px;
+  font-family: Georgia, serif;
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.card {
+  max-width: 600px;
+  padding: 35px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 25px;
 }
 
 h1 {
-  font-size: clamp(35px, 7vw, 65px);
   color: #ffd5e6;
-}
-
-h2 {
-  color: #ffd5e6;
+  font-size: 40px;
 }
 
 p {
-  font-size: 18px;
+  font-size: 19px;
   line-height: 1.8;
-  max-width: 600px;
 }
 
 button {
@@ -52,13 +48,17 @@ button {
   border-radius: 30px;
   font-size: 17px;
   cursor: pointer;
-  margin-top: 20px;
 }
 
-button:hover {
-  background: white;
-  transform: scale(1.05);
+#message {
+  display: none;
+  color: #ffd5e6;
+  margin-top: 25px;
 }
+</style>
+</head>
 
-.card {
-  background: rgba(255,255,25
+<body>
+<div class="card">
+  <h1>Happy New Year! ❤️</h1>
+  <p>A little surprise
